@@ -1,10 +1,11 @@
 "use client";
 
-import Link from "next/link";
-import { useAppDispatch, useAppSelector } from "@/store/hooks";
-import { setNameFilter, setCompanyFilter } from "@/store/filtersSlice";
 import { useEffect } from "react";
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { fetchUsers } from "@/store/usersSlice";
+import { setNameFilter, setCompanyFilter } from "@/store/filtersSlice";
+import UserCard from "@/components/UserCard";
+import styles from "./users.module.css";
 
 export default function UsersPage() {
   const dispatch = useAppDispatch();
@@ -15,6 +16,8 @@ export default function UsersPage() {
     dispatch(fetchUsers());
   }, [dispatch]);
 
+  const companies = [...new Set(data.map((u) => u.company.name))];
+
   const filteredUsers = data.filter((user) => {
     const byName = user.name.toLowerCase().includes(filters.name.toLowerCase());
     const byCompany = filters.company
@@ -24,39 +27,40 @@ export default function UsersPage() {
     return byName && byCompany;
   });
 
-  const companies = [...new Set(data.map((u) => u.company.name))];
-
   return (
-    <div>
-      <h1>Usuarios</h1>
+    <section className={styles.container}>
+      <h2 className={styles.title}>Usuarios</h2>
 
-      <input
-        placeholder="Filtrar por nombre"
-        value={filters.name}
-        onChange={(e) => dispatch(setNameFilter(e.target.value))}
-      />
+      <div className={styles.filters}>
+        <input
+          type="text"
+          placeholder="Filtrar por nombre"
+          value={filters.name}
+          onChange={(e) => dispatch(setNameFilter(e.target.value))}
+          className={styles.input}
+        />
 
-      <select
-        value={filters.company}
-        onChange={(e) => dispatch(setCompanyFilter(e.target.value))}
-      >
-        <option value="">Todas las empresas</option>
-        {companies.map((c) => (
-          <option key={c} value={c}>
-            {c}
-          </option>
-        ))}
-      </select>
+        <select
+          value={filters.company}
+          onChange={(e) => dispatch(setCompanyFilter(e.target.value))}
+          className={styles.select}
+        >
+          <option value="">Todas las empresas</option>
+          {companies.map((company) => (
+            <option key={company} value={company}>
+              {company}
+            </option>
+          ))}
+        </select>
+      </div>
 
-      {loading && <p>Cargando...</p>}
+      {loading && <p>Cargando usuarios...</p>}
 
-      <ul>
+      <div className={styles.grid}>
         {filteredUsers.map((user) => (
-          <li key={user.id}>
-            <Link href={`/users/${user.id}`}>{user.name}</Link>
-          </li>
+          <UserCard key={user.id} user={user} />
         ))}
-      </ul>
-    </div>
+      </div>
+    </section>
   );
 }

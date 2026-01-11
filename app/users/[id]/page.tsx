@@ -1,22 +1,26 @@
 "use client";
 
-import { useAppSelector } from "@/store/hooks";
 import { useEffect, useState } from "react";
+import { useParams } from "next/navigation";
+import { useAppSelector } from "@/store/hooks";
 
-export default function UserDetail({ params }: { params: { id: string } }) {
+export default function UserDetail() {
+  const params = useParams();
+  const id = Number(params.id);
+
   const userFromStore = useAppSelector((state) =>
-    state.users.data.find((u) => u.id === Number(params.id))
+    state.users.data.find((u) => u.id === id)
   );
 
   const [user, setUser] = useState(userFromStore);
 
   useEffect(() => {
     if (!userFromStore) {
-      fetch(`https://jsonplaceholder.typicode.com/users/${params.id}`)
+      fetch(`https://jsonplaceholder.typicode.com/users/${id}`)
         .then((res) => res.json())
         .then(setUser);
     }
-  }, [params.id, userFromStore]);
+  }, [id, userFromStore]);
 
   if (!user) return <p>Cargando usuario...</p>;
 

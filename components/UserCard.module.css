@@ -1,0 +1,29 @@
+.link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.card {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 1.25rem;
+  height: 70px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  background-color: #fff;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.name {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+}
+
+.text {
+  margin: 0.25rem 0;
+  font-size: 0.9rem;
+  color: #444;
+}
